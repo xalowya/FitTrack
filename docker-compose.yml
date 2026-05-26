@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  service1:
+    build: ./service1
+    ports:
+      - "5001:5001"
+    networks:
+      - micro-network
+
+  service2:
+    build: ./service2
+    ports:
+      - "5002:5002"
+    depends_on:
+      - service1
+    networks:
+      - micro-network
+
+networks:
+  micro-network:
+    driver: bridge
